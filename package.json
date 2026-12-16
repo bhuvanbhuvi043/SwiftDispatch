@@ -10,6 +10,7 @@
     "dev": "node server.ts --dev",
     "start": "node server.ts",
     "build": "vite build",
+    "build:pages": "node site/build.mjs",
     "preview": "node server.ts",
     "test": "node --import tsx --test \"src/utils/*.test.ts\" \"server/*.test.ts\"",
     "lint": "tsc --noEmit",

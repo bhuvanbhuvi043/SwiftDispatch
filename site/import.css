@@ -1,0 +1,122 @@
+dialog.sdi {
+  --si-text: #123a34;
+  --si-green: #08785e;
+  --si-muted: #58706a;
+  --si-border: #dce6e2;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(530px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 36px);
+  border: 0;
+  border-radius: 20px;
+  color: var(--si-text);
+  background: white;
+  font: 400 14px/1.45 'DM Sans Variable', 'DM Sans', system-ui, sans-serif;
+  text-align: left;
+  box-shadow: 0 24px 80px #032e2738, 0 3px 12px #032e271a;
+  overflow: hidden;
+  color-scheme: light;
+}
+dialog.sdi.sdi-review { width: min(720px, calc(100vw - 28px)); }
+dialog.sdi::backdrop { background: rgb(8 34 30 / 42%); backdrop-filter: blur(3px); }
+.sdi *, .sdi *::before, .sdi *::after { box-sizing: border-box; }
+.sdi .sdi-form { display: flex; flex-direction: column; max-height: calc(100dvh - 36px); margin: 0; padding: 0; }
+.sdi h2, .sdi p { margin: 0; padding: 0; }
+.sdi svg { flex: 0 0 auto; }
+.sdi button, .sdi textarea, .sdi select, .sdi input { color: inherit; font: inherit; letter-spacing: normal; }
+.sdi button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  cursor: pointer; padding: 0; min-height: 0; margin: 0;
+  text-transform: none; border: 0; background: transparent; box-shadow: none;
+  transition: background-color .15s, border-color .15s;
+}
+.sdi button:disabled { cursor: not-allowed; opacity: .47; }
+.sdi :is(button, input, textarea, select):focus-visible { outline: 3px solid #46b69775; outline-offset: 2px; }
+.sdi .sdi-head, .sdi .sdi-footer {
+  display: flex; align-items: center; gap: 12px; padding: 19px 24px;
+  flex-shrink: 0; border-bottom: 1px solid var(--si-border);
+}
+.sdi .sdi-title { min-width: 0; flex: 1; }
+.sdi .sdi-title h2 { outline: none; font: inherit; font-weight: 700; font-size: 20px; line-height: 1.25; letter-spacing: -.6px; color: var(--si-text); }
+.sdi .sdi-title p { margin-top: 3px; font-size: 13px; color: var(--si-muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sdi .sdi-icon { width: 42px; height: 42px; display: grid; place-items: center; flex-shrink: 0; background: #e1f5ec; color: var(--si-green); border-radius: 13px; }
+.sdi .sdi-icon-button { width: 32px; height: 32px; padding: 0; flex-shrink: 0; border-radius: 9px; color: var(--si-muted); }
+.sdi .sdi-icon-button:hover:not(:disabled) { background: #edf4f1; color: var(--si-text); }
+.sdi .sdi-content { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 21px 24px; overflow: auto; overscroll-behavior: contain; }
+.sdi .sdi-footer { border-bottom: 0; border-top: 1px solid var(--si-border); justify-content: space-between; padding-block: 15px; }
+.sdi .sdi-btn, .sdi .sdi-pick {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; color: var(--si-text);
+  border: 1px solid #d6e1dc; border-radius: 10px; min-height: 39px; background: white; padding: 8px 14px;
+  font-weight: 650; font-size: 13px;
+}
+.sdi .sdi-btn:hover:not(:disabled) { background: #f2f8f5; }
+.sdi .sdi-primary { color: white; background: var(--si-green); border-color: var(--si-green); }
+.sdi .sdi-primary:hover:not(:disabled) { background: #06674f; }
+.sdi .sdi-drop {
+  width: 100%; flex-direction: column; text-align: center; gap: 4px; padding: 24px 12px;
+  background: #f7fcf9; color: var(--si-muted); font-size: 13px; border: 1.5px dashed #93bdb0; border-radius: 14px;
+}
+.sdi .sdi-original { display: none; }
+.sdi .sdi-drop > * { pointer-events: none; }
+.sdi .sdi-drop > svg { width: 31px; height: 31px; margin-bottom: 6px; color: var(--si-green); }
+.sdi .sdi-drop:hover:not(:disabled), .sdi .sdi-drop.sdi-drag { background: #ebfaf3; border-color: var(--si-green); }
+.sdi .sdi-drop strong { color: var(--si-text); font-size: 15px; font-weight: 650; }
+.sdi .sdi-pick { margin-top: 9px; color: var(--si-green); min-height: 35px; padding-block: 6px; }
+.sdi .sdi-divider { display: flex; align-items: center; gap: 12px; color: var(--si-muted); font-size: 12px; }
+.sdi .sdi-divider::before, .sdi .sdi-divider::after { content: ''; height: 1px; flex: 1; background: var(--si-border); }
+.sdi .sdi-label { display: grid; gap: 6px; min-width: 0; font-weight: 650; font-size: 13px; color: var(--si-text); }
+.sdi .sdi-label :is(textarea, select) {
+  margin: 0; width: 100%; min-width: 0; padding: 10px 12px; font-size: 13px; font-weight: 400; line-height: 1.5;
+  color: var(--si-text); box-shadow: none; background: #fff; border: 1px solid #ceded7; border-radius: 9px;
+}
+.sdi .sdi-label textarea { resize: vertical; min-height: 88px; max-height: 250px; }
+.sdi .sdi-label textarea::placeholder { color: #73857f; }
+.sdi .sdi-label select { height: 39px; padding-block: 6px; text-overflow: ellipsis; }
+.sdi .sdi-hint { display: flex; gap: 7px; color: var(--si-muted); font-size: 12px; }
+.sdi .sdi-hint svg { margin-top: 1px; }
+.sdi .sdi-warning { background: #fff4e8; color: #87430a; padding: 10px 13px; font-size: 13px; border-radius: 9px; overflow-wrap: anywhere; }
+.sdi .sdi-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 12px; }
+.sdi .sdi-options, .sdi .sdi-summary, .sdi .sdi-summary > div, .sdi .sdi-fields { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+.sdi .sdi-check { display: flex; align-items: flex-start; gap: 8px; font: inherit; font-size: 13px; cursor: pointer; }
+.sdi .sdi-check input { flex: 0 0 auto; width: 16px; height: 16px; min-height: 0; margin: 2px 0 0; padding: 0; accent-color: var(--si-green); cursor: pointer; }
+.sdi .sdi-consent { padding: 13px; border-radius: 11px; background: #eef8f3; font-weight: 500; }
+.sdi .sdi-fields { gap: 5px; margin-top: -6px; max-height: 72px; overflow: auto; }
+.sdi .sdi-fields code { color: #356654; background: #eff5f2; font-size: 12px; border-radius: 5px; padding: 3px 6px; overflow-wrap: anywhere; }
+.sdi .sdi-summary { align-items: center; justify-content: space-between; font-size: 13px; margin-bottom: -5px; color: var(--si-muted); }
+.sdi .sdi-summary > div { gap: 8px 14px; }
+.sdi .sdi-summary strong, .sdi .sdi-link, .sdi .sdi-valid { color: var(--si-green); font-weight: 650; }
+.sdi .sdi-link:hover { text-decoration: underline; }
+.sdi .sdi-list { border: 1px solid var(--si-border); border-radius: 12px; overflow: hidden; }
+.sdi .sdi-table { overflow: auto; max-height: 280px; }
+.sdi table { width: 100%; min-width: 470px; border-spacing: 0; border-collapse: collapse; text-align: left; font-size: 13px; }
+.sdi table :is(th, td) { font-size: 12.5px; text-align: left; min-width: 0; max-width: 180px; white-space: normal; padding: 10px 12px; border: 0; border-bottom: 1px solid #e8efeb; overflow-wrap: anywhere; }
+.sdi table th { background: #f4f8f6; color: var(--si-muted); font-size: 12px; font-weight: 600; letter-spacing: normal; text-transform: none; }
+.sdi table tr:last-child td { border-bottom: 0; }
+.sdi .sdi-valid { display: inline-flex; align-items: center; gap: 5px; font-weight: 550; white-space: nowrap; }
+.sdi .sdi-reason { color: #915420; }
+.sdi .sdi-pagination { display: flex; align-items: center; gap: 4px; padding: 4px 9px 4px 12px; color: var(--si-muted); font-size: 12px; border-top: 1px solid var(--si-border); }
+.sdi .sdi-pagination span { margin-right: auto; }
+@media (max-width: 540px) {
+  dialog.sdi, dialog.sdi.sdi-review { width: calc(100vw - 18px); max-height: calc(100dvh - 18px); border-radius: 16px; }
+  .sdi .sdi-form { max-height: calc(100dvh - 18px); }
+  .sdi .sdi-head, .sdi .sdi-footer, .sdi .sdi-content { padding: 15px 16px; gap: 12px; }
+  .sdi .sdi-title h2 { font-size: 18px; }
+  .sdi .sdi-title p { white-space: normal; overflow-wrap: anywhere; max-height: 38px; font-size: 12px; }
+  .sdi .sdi-icon { display: none; }
+  .sdi .sdi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .sdi .sdi-grid .sdi-label:first-child:nth-last-child(3) { grid-column: 1/-1; }
+  .sdi .sdi-label :is(textarea, select) { font-size: 16px; padding: 7px 8px; }
+  .sdi .sdi-drop { padding-block: 18px; }
+  .sdi .sdi-btn { padding-inline: 11px; min-height: 42px; }
+  .sdi .sdi-options { gap: 8px; }
+  .sdi .sdi-table { max-height: 240px; }
+  .sdi table { min-width: 0; }
+  .sdi table :is(th, td) { font-size: 12px; padding: 8px 7px; }
+  .sdi table :is(th, td):nth-child(3) { display: none; }
+  .sdi .sdi-valid { white-space: normal; }
+  .sdi th .sdi-original { display: inline; }
+  .sdi td .sdi-original { display: block; color: var(--si-muted); font-size: 11px; }
+}

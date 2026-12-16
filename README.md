@@ -1,5 +1,13 @@
 # SwiftDispatch 2.1.1
 
+**[Open SwiftDispatch in your browser](https://bhuvanbhuvi043.github.io/SwiftDispatch/)** · [Download the Windows app](https://github.com/bhuvanbhuvi043/SwiftDispatch/releases/latest)
+
+The web edition runs on GitHub Pages. Paste a phone number or import Excel or CSV contacts, customize a message and preview each greeting. **Open in WhatsApp** passes the selected phone number and message to WhatsApp. Review the chat and press **Send** there. **Mark done** records your own progress in this tab. Refreshing clears the web session. Your desktop contacts and credentials stay on your computer.
+
+To update the site from a development checkout, run `npm.cmd ci` and `npm.cmd run build:pages`. Commit the web source in `site/` and the generated `docs/` folder together. GitHub Pages publishes only `docs/` on the `main` branch.
+
+## Windows edition
+
 SwiftDispatch opens **WhatsApp Web** inside a Windows desktop app. Scan the QR code to chat manually. You can use this tab without Node.js, a SwiftDispatch login, a Meta developer account or API credentials.
 
 ## Start on Windows x64
