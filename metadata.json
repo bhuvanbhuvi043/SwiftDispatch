@@ -1,0 +1,6 @@
+{
+  "name": "SwiftDispatch",
+  "version": "2.1.1",
+  "description": "Windows desktop app for manual WhatsApp Web chats with QR linking. The optional local workspace supports contact imports, personalized drafts and WhatsApp Business Cloud API campaigns.",
+  "requestFramePermissions": []
+}
